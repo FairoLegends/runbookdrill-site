@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · RunbookDrill</title>
+<meta name="description" content="What RunbookDrill stores, what it reads, and why no data leaves Atlassian.">
+<link rel="icon" href="img/brand/runbookdrill-v6-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/brand/runbookdrill-v6-192.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/docs.css">
+</head>
+<body class="doc-page">
+<header class="top">
+  <a class="brand" href="./"><img class="mark" src="img/brand/runbookdrill-v6-64.png" width="28" height="28" alt="" aria-hidden="true">RunbookDrill</a>
+  <nav><a href="judges.html">Guide for judges</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+</header>
+
+<div class="docwrap"><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">What the app stores</a><a href="#s2">What the app reads</a><a href="#s3">Data sent outside Atlassian</a><a href="#s4">The optional Rovo agent</a><a href="#s5">Retention and deletion</a><a href="#s6">Your rights</a><a href="#s7">Contact</a><a href="#s8">Changes</a></nav><main class="doc">
+  <div class="doc-head">
+  <h1>Privacy policy</h1>
+  <p><i>Version 0.3, 23 November 2026. Covers the RunbookDrill Forge app (app ID <code>a2eeafb3-ae34-4e91-b7dc-c93454b8ebcf</code>).</i></p>
+  <p>RunbookDrill is a Forge app for Jira, with an optional Confluence connection, that runs incident-response practice drills. It is built and maintained by one independent developer, Faiq Febrian.</p>
+  </div>
+  <section class="card" id="s1">
+  <h2>What the app stores</h2>
+  <p>Everything the app stores is kept in <b>Forge hosted storage</b>, run by Atlassian inside your Atlassian site's data region. The app has no servers or databases of its own.</p>
+  <table>
+    <thead><tr><th>Data</th><th>Why</th><th>Contains personal data?</th></tr></thead>
+    <tbody>
+      <tr><td>Drill definitions: source incident key, runbook page ID, symptom text, checks, cause options, runbook gap notes</td><td>To run the drill</td><td>Author's Atlassian account ID</td></tr>
+      <tr><td>Drill runs and action logs: which checks were opened, the cause submitted, timestamps</td><td>To build the drill report</td><td>Participant's Atlassian account ID</td></tr>
+      <tr><td>Jira issues the app creates in its own <code>DRILL</code> project: drill tickets and runbook gap tasks</td><td>Visible work items for the team</td><td>Assignee, as in any Jira issue</td></tr>
+    </tbody>
+  </table>
+  <p>The app does <b>not</b> store names, email addresses or avatars. It reads them from Atlassian when a page is shown.</p>
+  </section>
+  <section class="card" id="s2">
+  <h2>What the app reads</h2>
+  <p>The app reads Jira issues, Jira search results and Confluence pages <b>with the permissions of the person using it</b> (<code>asUser</code>). It cannot show anyone content they could not already open in Jira or Confluence.</p>
+  </section>
+  <section class="card tint" id="s3">
+  <h2>Data sent outside Atlassian</h2>
+  <p><b>None.</b> The app declares no external network access: there is no egress in its manifest. It uses no analytics and no third-party services. The app's own code never calls an AI model: the report is built by that code, and the same drill with the same choices always produces the same report.</p>
+  </section>
+  <section class="card" id="s4">
+  <h2>The optional Rovo agent</h2>
+  <p>On sites with Atlassian Rovo, the app adds a RunbookDrill agent. When a participant asks it, the agent uses three read-only actions (HTTP <code>GET</code>): list the checks of their drill, return the <b>text of one check</b>, and return the drill's status. It works only for the participant of an active drill; anyone else gets "no data". It cannot change a drill or its report.</p>
+  <p>When a participant uses the agent, the check text it returns is processed by Rovo, Atlassian's AI, inside Atlassian under Atlassian's own terms. Nothing is sent outside Atlassian. If you don't want check text to reach Rovo, don't use the agent: the drill works fully without it.</p>
+  </section>
+  <section class="card" id="s5">
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>Drill data stays until a Jira admin deletes it or uninstalls the app.</li>
+    <li>After uninstall, Atlassian first soft-deletes the app's stored data, then keeps it for the rest of the retention period in Atlassian's Standard Data Retention and Disposal policy (described in Atlassian's SOC 2 report) before destroying it.</li>
+    <li>A reinstall is a new installation and does not restore the old data automatically. If asked within <b>21 days</b> of uninstalling, the new installation can be relinked to the old data. Contact the developer below to make that request.</li>
+    <li>Issues in the <code>DRILL</code> project are normal Jira issues. Your admins can delete them like any other issue.</li>
+  </ul>
+  </section>
+  <section class="card" id="s6">
+  <h2>Your rights</h2>
+  <p>To ask what data the app holds about you, or to have it erased, contact the developer below or your Jira site admin.</p>
+  </section>
+  <section class="card" id="s7">
+  <h2>Contact</h2>
+  <p>Faiq Febrian — <a href="mailto:runbookdrill.support@gmail.com">runbookdrill.support@gmail.com</a></p>
+  <p class="fine">Source for retention: Atlassian, <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Data lifecycle for Forge-hosted storage</a>.</p>
+  </section>
+  <section class="card" id="s8">
+  <h2>Changes</h2>
+  <p>If this policy changes, the version and date above change with it.</p>
+  </section>
+</main></div>
+
+<footer class="foot">
+  <span>RunbookDrill · built for Codegeist 2026 · logo generated with Grok Imagine</span>
+  <span><a href="./">Home</a> · <a href="judges.html">Guide for judges</a></span>
+</footer>
+</body>
+</html>

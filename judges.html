@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide for judges · RunbookDrill</title>
+<meta name="description" content="Install RunbookDrill and run a full drill in about five minutes. Every step was run on a fresh, empty Jira site.">
+<link rel="icon" href="img/brand/runbookdrill-v6-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/brand/runbookdrill-v6-192.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/docs.css">
+</head>
+<body class="doc-page">
+<header class="top">
+  <a class="brand" href="./"><img class="mark" src="img/brand/runbookdrill-v6-64.png" width="28" height="28" alt="" aria-hidden="true">RunbookDrill</a>
+  <nav><a href="judges.html" aria-current="page">Guide for judges</a><a href="privacy.html">Privacy</a></nav>
+</header>
+
+<div class="docwrap"><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#s1">1. Install (about 1 minute)</a><a href="#s2">2. Run a drill (about 2 minutes)</a><a href="#s3">3. Read the report</a><a href="#s4">4. Turn gaps into work</a><a href="#s5">5. Make a drill from your own issue (optional)</a><a href="#s6">6. What the app changes on your site</a><a href="#s7">7. Known limits, stated plainly</a><a href="#s8">8. Uninstall</a><a href="#s9">Support</a></nav><main class="doc">
+  <div class="doc-head">
+  <h1>Guide for judges</h1>
+  <p class="lede">RunbookDrill is for the on-call team lead at a small software company whose runbooks live in Confluence but are rarely practised. It runs a surprise incident drill inside Jira, using a past incident and your team's real runbook. The report lists <b>runbook gaps</b>: signals that led to the cause but that the runbook never mentions. It does not rate the person, and no AI decides what goes in the report.</p>
+  <div class="note warn"><b>Before you install:</b> copy the installation link from the submission <b>in full</b>. It ends with <code>?signature=…</code>. A shortened or retyped link fails with <i>"Something went wrong"</i>.</div>
+  <p class="fine">Every step below was run on a fresh, empty Jira site with production build <b>v2.4.0</b> (22 November 2026). Where something is untested, this page says so.</p>
+  </div>
+  <section class="card tint" id="s1">
+  <h2>1. Install (about 1 minute)</h2>
+  <ol>
+    <li>Open the full installation link from the submission (see the box above).</li>
+    <li>Pick your Jira site and press <b>Install</b>.</li>
+    <li><b>Confluence is optional.</b> The Confluence box is unticked by default.
+      <ul>
+        <li>Leave it unticked to try the app with Jira only. Runbooks are then Jira issues, and every step below still works.</li>
+        <li>Tick it if you want runbooks on Confluence pages, with edit suggestions posted as page comments.</li>
+      </ul>
+    </li>
+    <li>Wait for <b>"Installation successful"</b>. In our recorded test, Jira showed "Installing…" for about 60 seconds.</li>
+  </ol>
+  <div class="shots">
+      <figure><a href="img/install-dialog.png" target="_blank" rel="noopener"><img src="img/install-dialog.png" width="836" height="334" alt="Atlassian install dialog for RunbookDrill: the site picker, Jira listed as the product it will be installed on, the Confluence box unticked, and the Install button." loading="lazy"></a><figcaption>Before: Jira is required. The Confluence box is optional and unticked.</figcaption></figure>
+      <figure><a href="img/install-success.png" target="_blank" rel="noopener"><img src="img/install-success.png" width="836" height="334" alt="The same dialog after installing, with a green tick and the words Installation successful next to Jira." loading="lazy"></a><figcaption>About a minute later: &ldquo;Installation successful&rdquo; appears next to Jira.</figcaption></figure>
+    </div>
+  <p>Install as a <b>Jira admin</b>: the first sample creates two small projects (see section 6).</p>
+  </section>
+  <section class="card" id="s2">
+  <h2>2. Run a drill (about 2 minutes)</h2>
+  <table>
+    <thead><tr><th>Step</th><th>Where</th><th>What to press</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Open any Jira project, then the <b>RunbookDrill</b> tab at the top</td><td><b>Create sample drill</b></td></tr>
+      <tr><td>2</td><td>Picker</td><td><b>Create this drill</b> on any of the three samples. <i>Checkout is slow</i> is the shortest.</td></tr>
+      <tr><td>3</td><td>The drill ticket opens by itself (about 15–20 seconds)</td><td>In the right column, below <b>Details</b>, open <b>RunbookDrill</b></td></tr>
+      <tr><td>4</td><td>Panel</td><td><b>Start drill</b></td></tr>
+      <tr><td>5</td><td>Panel</td><td>Open the checks you think matter, and the runbook link if you like</td></tr>
+      <tr><td>6</td><td>Panel</td><td>Choose a cause, then <b>Submit cause</b> (you can undo for 10 seconds)</td></tr>
+      <tr><td>7</td><td>Panel</td><td>The report appears</td></tr>
+    </tbody>
+  </table>
+  <p>That is 6 clicks if you have opened the RunbookDrill panel before, and 7 on a brand-new ticket.</p>
+  <p>The three samples are <i>Checkout is slow</i>, <i>Some users can't sign in</i> and <i>Order emails are delayed</i>. Each has its own runbook, checks, distractors and causes.</p>
+  </section>
+  <section class="card" id="s3">
+  <h2>3. Read the report</h2>
+  <p>You created the drill and ran it yourself, so you see the <b>creator's view</b>.</p>
+  <ul>
+    <li><b>"The drill found N runbook gaps"</b>. Each gap is a card naming a signal that led to the cause but is missing from the runbook, with the creator's suggested step.</li>
+    <li><b>"N of M gaps closed."</b> This counts gaps whose task is Done in Jira.</li>
+    <li><b>Details for the drill creator</b>: whether the chosen cause matched, which sources were open before and during the drill, the path compared with what the team actually did, runbook coverage, and a timeline.</li>
+  </ul>
+  <p>A participant who did <b>not</b> create the drill sees less: the gaps, the checks they opened, and no cause verdict. The report describes the runbook, not the person.</p>
+  </section>
+  <section class="card" id="s4">
+  <h2>4. Turn gaps into work</h2>
+  <p>On a gap card:</p>
+  <ul>
+    <li><b>Create runbook task</b> creates a task in the DRILL project, linked to the drill ticket, with a web link to the runbook.</li>
+    <li><b>Suggest runbook edit</b> posts the suggested step as a comment on the runbook: a page comment on Confluence, or an issue comment if the runbook is a Jira issue.</li>
+  </ul>
+  <p>Move the task to <b>Done</b> and reopen the drill ticket. The report now says <i>"1 of 2 gaps closed."</i></p>
+  </section>
+  <section class="card" id="s5">
+  <h2>5. Make a drill from your own issue (optional)</h2>
+  <p>On the <b>RunbookDrill</b> tab, press <b>Create drill</b> and pick a recent issue as the source. Its fields and comments become the checks. Choose a runbook, mark key signals and distractors, write the cause and two or three other causes, and assign a participant. Drill tickets go to the separate <b>DRILL</b> project and send <b>no notifications</b>.</p>
+  <p>The app's own projects never appear in the source list.</p>
+  </section>
+  <section class="card" id="s6">
+  <h2>6. What the app changes on your site</h2>
+  <table>
+    <thead><tr><th>What</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Project <b>DRILL</b> ("RunbookDrill drills") with a notification scheme that sends nothing</td><td>First drill or first sample</td></tr>
+      <tr><td>Project <b>RDS</b> ("RunbookDrill samples"), holding issues marked <code>[Sample]</code></td><td>First sample</td></tr>
+      <tr><td>Drill tickets and gap tasks in DRILL</td><td>When you create a drill or press Create runbook task</td></tr>
+      <tr><td>A comment on the runbook</td><td>Only when you press Suggest runbook edit</td></tr>
+    </tbody>
+  </table>
+  <p>Everything runs on Atlassian. The app sends no data outside Atlassian and keeps drill data in Forge storage. See the <a href="privacy.html">privacy policy</a>.</p>
+  </section>
+  <section class="card" id="s7">
+  <h2>7. Known limits, stated plainly</h2>
+  <ul>
+    <li>The <b>RunbookDrill panel starts collapsed</b> in the right column. Jira does not let an app open it by itself, so one click is needed.</li>
+    <li><b>Gap tasks are visible</b> to anyone who can open the DRILL project. A later drill built from the same incident could be hinted by an old task.</li>
+    <li><b>"Covered" is the creator's judgement.</b> The app does not read the runbook to decide what it covers.</li>
+    <li>Checks opened through <b>Rovo</b> are recorded only on sites with Rovo. Not yet tested on a clean site.</li>
+    <li>Installing as a <b>non-admin</b> user has not been tested.</li>
+  </ul>
+  </section>
+  <section class="card" id="s8">
+  <h2>8. Uninstall</h2>
+  <p>The old path <i>⚙️ → Apps → Manage apps</i> has moved. Use:</p>
+  <p><b>admin.atlassian.com → your site → Site settings → Connected apps → RunbookDrill → View app details → Uninstall.</b></p>
+  <p>Projects and issues the app created are ordinary Jira data. If you no longer want them, delete the DRILL and RDS projects in Jira.</p>
+  </section>
+  <section class="card" id="s9">
+  <h2>Support</h2>
+  <p><a href="mailto:runbookdrill.support@gmail.com">runbookdrill.support@gmail.com</a></p>
+  </section>
+</main></div>
+
+<footer class="foot">
+  <span>RunbookDrill · built for Codegeist 2026 · logo generated with Grok Imagine</span>
+  <span><a href="./">Home</a> · <a href="privacy.html">Privacy</a></span>
+</footer>
+</body>
+</html>

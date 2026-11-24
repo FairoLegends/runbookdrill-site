@@ -1,0 +1,31 @@
+/* Long-form pages (D-111, lead-project proposal D2): contents list on the left (>= 900 px), sections separated by
+   rules instead of equal cards. One section per page is tinted: Install on the guide, "Data sent outside Atlassian"
+   on the privacy policy. */
+.docwrap{max-width:1040px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:48px;align-items:start}
+.docwrap .doc{max-width:none;padding:24px 0 72px;margin:0}
+.toc{position:sticky;top:24px;padding-top:34px;font-size:14px}
+.toc p{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.toc a{display:block;padding:5px 0 5px 12px;color:var(--ink-2);text-decoration:none;border-left:2px solid var(--line);line-height:1.35}
+.toc a:hover{color:var(--ink);border-left-color:var(--ink)}
+.card{background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:34px 0 8px;border-top:1px solid var(--line)}
+.card>h2{font-size:22px;margin:0 0 14px}
+.tint.card{background:var(--wash);border-top:0;border-radius:10px;padding:26px 28px 22px;margin:8px 0 12px}
+.tint.card + .card{border-top:0}
+.doc-head{max-width:none}
+.doc-page .top,.doc-page .foot{max-width:1040px}
+@media (max-width:900px){.docwrap{display:block}.toc{display:none}}
+
+/* Install screenshots (D-111): one per row at full column width, so the dialog text stays readable
+   (two side by side were drawn at 0.4x). The title and intro paragraph are cropped out of the images. */
+.shots{grid-template-columns:1fr !important;gap:18px;max-width:640px !important}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto}
+
+/* Phones (D-111): keep the whole dialog in view rather than a sideways-scrolling crop that hides the
+   Install button and "Installation successful". The text under each picture says what to look for, and
+   the picture opens full size on a tap. Tinted section gets less padding so the numbered list is not pushed
+   60 px in from the edge. */
+@media (max-width:600px){
+  .tint.card{padding:18px 16px 14px}
+  .tint.card ol,.tint.card ul{padding-left:20px}
+}

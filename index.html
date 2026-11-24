@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RunbookDrill: find the gaps in your runbook before the next incident does</title>
+<meta name="description" content="For on-call team leads whose runbooks sit in Confluence but are rarely practised: RunbookDrill runs a surprise incident drill inside Jira, from a past incident and your real runbook. The report lists runbook gaps, not people.">
+<link rel="icon" href="img/brand/runbookdrill-v6-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/brand/runbookdrill-v6-192.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img class="mark" src="img/brand/runbookdrill-v6-64.png" width="28" height="28" alt="" aria-hidden="true">RunbookDrill</a>
+  <nav>
+    <a href="judges.html">Guide for judges</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">For on-call team leads · Forge app for Jira · Runs on Atlassian</p>
+      <h1>Find the gaps in your runbook before the next incident does.</h1>
+      <p class="lede">You lead on-call at a small software company, and your Confluence runbooks have not been practised since they were written. RunbookDrill turns a past incident into a surprise drill in Jira and lists the signals that led to the cause but that the runbook never mentions.</p>
+      <div class="cta">
+        <a class="btn primary" href="judges.html">Try it in 5 minutes</a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+      <div class="runbook-card" aria-label="Example: the sample runbook with the step the drill found missing">
+        <p class="t">[Sample] Runbook: Checkout is slow</p>
+        <ol>
+          <li>Open the database error log and look for connection errors.</li>
+          <li>Check the CDN status page for an ongoing incident.</li>
+          <li class="gap"><span class="gap-tag">Missing step</span>Compare today’s deploys with the time the latency started.<small>Led to the cause in the drill. The runbook never mentions it.</small></li>
+          <li>If both look normal, escalate to the platform on-call.</li>
+        </ol>
+      </div>
+      <p class="fine">It looks at the runbook, not at the person. No AI decides what goes in the report.</p>
+    </div>
+    <figure class="hero-shot">
+      <div class="frame"><img src="img/report-closed.png" width="410" height="735" alt="RunbookDrill report in the Jira ticket's right column: 'The drill found 2 runbook gaps', 1 of 2 gaps closed. The first gap card, Signing key rotation at 09:35, has a green Closed lozenge and says Task DRILL-4 is done; the second card is still Open."></div>
+      <figcaption>The report after one gap's Jira task was moved to Done.</figcaption>
+    </figure>
+  </section>
+
+  <section class="strip" aria-label="Facts">
+    <div><b>6–7 clicks</b><span>from a sample drill to its report</span></div>
+    <div><b>0 notifications</b><span>drill tickets live in their own project</span></div>
+    <div><b>Runs on Atlassian</b><span>no data leaves Atlassian</span></div>
+    <div><b>Confluence optional</b><span>works without Confluence connected</span></div>
+  </section>
+
+  <p class="build-note">Screens and steps on this site come from the production build <b>v2.4.0</b> on a fresh, empty Jira site (22 November 2026).</p>
+
+  <section id="how" class="how">
+    <h2>How a drill runs</h2>
+    <ol class="steps">
+      <li><h3>Pick a past incident</h3><p>Its fields and comments become the checks. Mark which ones are key signals and which are distractors, and write the real cause plus two or three others.</p></li>
+      <li><h3>A teammate runs it</h3><p>They get the symptom, the runbook link and the checks, then choose a cause. There is no timer and nothing is sent to customers or on-call channels.</p></li>
+      <li><h3>Read the gaps</h3><p>Every key signal that led to the cause but is missing from the runbook becomes a gap card. The participant sees the gaps; only the creator sees whether the cause matched.</p></li>
+      <li><h3>Turn gaps into work</h3><p>Create a Jira task per gap, or post the suggested step as a comment on the runbook. When the task is Done, the report counts the gap as closed.</p></li>
+    </ol>
+  </section>
+
+  <section class="pair">
+    <figure>
+      <img src="img/picker.png" width="750" height="655" alt="The sample picker: Checkout is slow, Some users can't sign in, Order emails are delayed, each with a Create this drill button." loading="lazy">
+      <figcaption>Three ready-made samples, so an empty site can run a drill at once.</figcaption>
+    </figure>
+    <figure class="gapdemo" aria-label="What a runbook gap is">
+      <p class="gd-title">Runbook: Users can't sign in</p>
+      <ol class="gd-steps">
+        <li>Check the auth service error rate</li>
+        <li>Check the user database latency</li>
+        <li class="gd-missing"><span>Missing step</span>Check for a signing key rotation shortly before the failures</li>
+        <li>Roll back the last login page change</li>
+      </ol>
+      <figcaption>A gap is a step the incident needed and the runbook never had. The drill finds it; a Jira task closes it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="honest">
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not rate people. There are no points, no leaderboard, and the participant never sees a verdict.</li>
+      <li>It does not read your runbook to judge it. Whether a signal is "covered" is the drill creator's call.</li>
+      <li>It does not use AI to write the report. The same drill and the same choices always give the same report.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>RunbookDrill · built for Codegeist 2026 · logo generated with Grok Imagine</span>
+  <span><a href="judges.html">Guide for judges</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:runbookdrill.support@gmail.com">runbookdrill.support@gmail.com</a></span>
+</footer>
+</body>
+</html>
