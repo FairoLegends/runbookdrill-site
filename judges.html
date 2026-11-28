@@ -49,7 +49,7 @@
     <tbody>
       <tr><td>1</td><td>Open any Jira project, then the <b>RunbookDrill</b> tab at the top. If the project has many tabs, it may be the last item under <b>More</b> until you open it once.</td><td><b>Create sample drill</b></td></tr>
       <tr><td>2</td><td>Picker</td><td><b>Create this drill</b> on any of the three samples. <i>Checkout is slow</i> is the shortest.</td></tr>
-      <tr><td>3</td><td>The drill ticket opens by itself (about 15–20 seconds)</td><td>In the right column, below <b>Details</b>, open <b>RunbookDrill</b></td></tr>
+      <tr><td>3</td><td>The drill ticket opens by itself (about 15–30 seconds)</td><td>In the right column, below <b>Details</b>, open <b>RunbookDrill</b></td></tr>
       <tr><td>4</td><td>Panel</td><td><b>Start drill</b></td></tr>
       <tr><td>5</td><td>Panel</td><td>Open the checks you think matter, and the runbook link if you like</td></tr>
       <tr><td>6</td><td>Panel</td><td>Choose a cause, then <b>Submit cause</b> (you can undo for 10 seconds)</td></tr>
@@ -99,7 +99,8 @@
   <section class="card" id="s7">
   <h2>7. Known limits, stated plainly</h2>
   <ul>
-    <li>The <b>RunbookDrill panel starts collapsed</b> in the right column. Jira does not let an app open it by itself, so one click is needed.</li>
+    <li>The <b>RunbookDrill panel starts collapsed</b> in the right column every time the ticket opens. Jira does not let an app open it by itself, so one click is needed each time.</li>
+    <li>Drill tickets and gap tasks get your site’s <b>default priority</b>. RunbookDrill does not set one, so on a site whose default is High or Critical, drills show up that way.</li>
     <li><b>Gap tasks are visible</b> to anyone who can open the DRILL project. A later drill built from the same incident could be hinted by an old task.</li>
     <li><b>"Covered" is the creator's judgement.</b> The app does not read the runbook to decide what it covers.</li>
     <li>Checks opened through <b>Rovo</b> are recorded only on sites with Rovo. Not yet tested on a clean site.</li>
