@@ -47,7 +47,7 @@
   <table>
     <thead><tr><th>Step</th><th>Where</th><th>What to press</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Open any Jira project, then the <b>RunbookDrill</b> tab at the top. If the project has many tabs, it may be the last item under <b>More</b> until you open it once.</td><td><b>Create sample drill</b></td></tr>
+      <tr><td>1</td><td>Open any Jira project, then the <b>RunbookDrill</b> tab at the top. If the project has many tabs, it may be the last item under <b>More</b>, and it can be back under <b>More</b> on a later visit, even if you opened it before (one outside tester saw this).</td><td><b>Create sample drill</b></td></tr>
       <tr><td>2</td><td>Picker</td><td><b>Create this drill</b> on any of the three samples. <i>Checkout is slow</i> is the shortest.</td></tr>
       <tr><td>3</td><td>The drill ticket opens by itself (about 15–30 seconds)</td><td>In the right column, below <b>Details</b>, open <b>RunbookDrill</b></td></tr>
       <tr><td>4</td><td>Panel</td><td><b>Start drill</b></td></tr>
@@ -100,6 +100,8 @@
   <h2>7. Known limits, stated plainly</h2>
   <ul>
     <li>The <b>RunbookDrill panel starts collapsed</b> in the right column every time the ticket opens. Jira does not let an app open it by itself, so one click is needed each time.</li>
+    <li>After you send a drill, the panel shows <b>Opening the report...</b> for up to about 30 seconds. The page updates by itself; there is no need to reload.</li>
+    <li>A gap stays <b>Open</b> after <b>Suggest runbook edit</b>. A suggestion is only a comment on the runbook issue; the gap closes when its runbook task is <b>Done</b>.</li>
     <li>Drill tickets and gap tasks get your site’s <b>default priority</b>. RunbookDrill does not set one, so on a site whose default is High or Critical, drills show up that way.</li>
     <li><b>Gap tasks are visible</b> to anyone who can open the DRILL project. A later drill built from the same incident could be hinted by an old task.</li>
     <li><b>"Covered" is the creator's judgement.</b> The app does not read the runbook to decide what it covers.</li>
